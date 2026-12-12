@@ -100,12 +100,18 @@ nav a:hover{border-color:var(--wine2)}
 .shop input{width:20px;height:20px;margin-top:2px;accent-color:var(--wine);flex:none}
 .shop input:checked+span{text-decoration:line-through;color:var(--soft)}
 .shop label b{font-weight:500}.shop small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
+.send{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
+.send a,.send button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:0}
+.send a{background:var(--pine);color:var(--bg)}.send button{background:var(--pale);color:var(--ink)}
+#compra .sp{color:var(--soft);font-size:14px;margin-top:10px}
 .shop .sp{margin:0 0 6px;color:var(--soft)}.shop h4{margin:18px 0 4px;font-size:16px}
 </style>
 <section id="compra" class="band"><div class="wrap">
   <h2>Llistes de la compra</h2>
   <p class="lead">Només el que falta. La decoració es munta amb el que hi ha a casa. Les caselles marcades es recorden en aquest dispositiu.</p>
   <div class="shop" id="shop"></div>
+  <div class="send"><a id="wa" href="#" target="_blank" rel="noopener">Envia per WhatsApp</a><button id="cp" type="button">Copia la llista</button><span id="cpok" role="status"></span></div>
+  <p class="sp">Marqueu el que ja teniu i envieu-ho. El missatge porta un enllaç que obre la llista amb les mateixes caselles marcades.</p>
 </div></section>
 
 <style>
@@ -368,8 +374,24 @@ function drawMenu(){
 drawMenu();
 
 document.getElementById("cal").innerHTML=CAL.map(([d,l])=>`<div class="day"><h3>${d}</h3><ul>${l.map(([w,t])=>`<li><span>${w}</span>${t}</li>`).join("")}</ul></div>`).join("");
+const ITEMS=[];SHOP.forEach(([h,p,l],i)=>l.forEach(([t],j)=>{if(!t.startsWith("## "))ITEMS.push({k:"s"+i+"-"+j,t,i})}));
+{const q=new URLSearchParams(location.search).get("c");if(q!==null){const on=new Set(q.split(".").filter(Boolean).map(Number));ITEMS.forEach((x,n)=>store.set(x.k,on.has(n)?"1":"0"));try{history.replaceState(null,"",location.pathname+"#compra")}catch(e){}}}
+function msg(){
+  const has=[],miss=[];ITEMS.forEach((x,n)=>{const c=document.getElementById(x.k);(c&&c.checked?has:miss).push(x)});
+  const on=ITEMS.map((x,n)=>document.getElementById(x.k)?.checked?n:null).filter(n=>n!==null).join(".");
+  const url=location.origin+location.pathname+"?c="+on+"#compra";
+  const sec=i=>miss.filter(x=>x.i===i).map(x=>"- "+x.t).join("\n");
+  let t="Llista de la compra de Nadal\n\nFALTA COMPRAR\n";
+  SHOP.forEach(([h],i)=>{const l=sec(i);if(l)t+="\n"+h+"\n"+l+"\n"});
+  if(!miss.length)t+="\nJa ho tenim tot!\n";
+  t+="\nJa tenim "+has.length+" de "+ITEMS.length+" coses.\nLlista marcada: "+url;
+  return t;
+}
+function upd(){document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(msg())}
 document.getElementById("shop").innerHTML=SHOP.map(([h,p,l],i)=>`<div><h3>${h}</h3><p class="sp">${p}</p>${l.map(([t,n],j)=>{if(t.startsWith("## "))return `<h4>${t.slice(3)}</h4>`;const k="s"+i+"-"+j;return `<label><input type="checkbox" id="${k}"${store.get(k)==="1"?" checked":""}><span><b>${t}</b>${n?`<small>${n}</small>`:""}</span></label>`}).join("")}</div>`).join("");
-document.getElementById("shop").addEventListener("change",e=>{if(e.target.id)store.set(e.target.id,e.target.checked?"1":"0")});
+document.getElementById("shop").addEventListener("change",e=>{if(e.target.id)store.set(e.target.id,e.target.checked?"1":"0");upd()});
+upd();
+document.getElementById("cp").addEventListener("click",async()=>{const o=document.getElementById("cpok");try{await navigator.clipboard.writeText(msg());o.textContent="Copiada"}catch(e){o.textContent="No s'ha pogut copiar"}});
 document.getElementById("flow").innerHTML=FLOW.map(([a,b,c])=>`<li><b>${a}</b>${b}${c?`<span>${c}</span>`:""}</li>`).join("");
 
 const dlg=document.getElementById("dlg"),body=document.getElementById("body");
