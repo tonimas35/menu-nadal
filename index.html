@@ -315,7 +315,7 @@ tec:"",err:[],mun:"Barretes en fileres per tipus i les neules dretes al centre."
 ];
 
 const CAL=[
-["Ds 12 – dg 13 de desembre",[["Tu","Demanar a Amazon el kit d'esferificació i els estris que no tingueu. L'agar i la lecitina també es troben en herbolaris."],["Mare","Mirar l'etiqueta de la tarrina de foie: «bloc» o «mousse»."]]],
+["Ds 12 – dg 13 de desembre",[["Fet","Estris d'Amazon comprats. Arriben el dg 13, el dt 15 i el dj 17 (Bar Creta si no hi ha ningú)."],["Mare","Mirar l'etiqueta de la tarrina de foie: «bloc» o «mousse»."]]],
 ["Setmana del 14 (dl 14 – dg 20)",[["Tu i la mare","Comprar les carrilleres, fer la carrillera (amb brou comprat o aigua) i congelar-la."],["Tu","Comprar a Barcelona els baos, la soja, el sèsam i els cucurutxos."],["Mare","Salsa de fruits vermells, croquetes de pernil i bolets i base del sorbet, al congelador."],["Tu","Prova general quan arribi el kit: 10 perles de tomàquet, 3 pomes de foie i 5–6 esferes de mango (el bany, la nit abans)."],["Tu","Pols de ceps (els 100 g de ceps + xampinyons). Encarregar el pa de vidre a l'amic per al 23."]]],
 ["Dl 21 – dt 22",[["Mare","Sopa de Nadal i croquetes de carn d'olla, a la seva manera. Poma caramel·litzada."],["Tu","Cors de fruits vermells congelats. Comprar el fresc (llista 4). Passar el pop del congelador a la nevera si és congelat."]]],
 ["Dc 23",[["Tu","Perles de tomàquet, gelea de brandi, teules, piruletes (arrebossar només les del 24) i pomes de foie per als dos dies."],["Tu","Coure el pop. Ceba encurtida i mango triturat. A la nit, bany d'alginat."],["Tu","Passar a la nevera el salmó del 24 i la primera bossa de carrillera."],["Mare","Dessalar el bacallà si cal."],["Tu","Recollir el pa de vidre i congelar les barres del 25."]]],
@@ -327,7 +327,7 @@ const CAL=[
 ];
 
 const SHOP=[
-["1. Estris: Amazon","Total: uns 83 €, o uns 63 € si ja teniu mànega i termòmetre. Abans de pagar, comproveu que l'entrega sigui com a molt tard el dijous 18.",[
+["1. Estris: comprats a Amazon","Fet el 12 de desembre (82,27 €). Arriben el dg 13, el dt 15 i el dj 17. Si no hi ha ningú a casa, els deixen al Bar Creta.",[
 ["Bàscula de precisió Vitafit 0,01 g · 9,02 €", "Imprescindible. 4,5★ amb 5.380 ressenyes. Preu per sota de la mitjana dels últims 3 mesos (9,73 €).", "https://www.amazon.es/dp/B0936D7DJ5"],
 ["Agar-agar en pols 100 g · 7,89 €", "Per a les perles, la gelea i el vernís de «La poma». 4,5★. En sobra molt.", "https://www.amazon.es/dp/B08L6R219X"],
 ["Alginat de sodi Cocinista 60 g · 8,53 €", "Per al bany de les esferes de mango. 4,7★. Comprat per separat surt la meitat de preu que el kit.", "https://www.amazon.es/dp/B07ZQJLF38"],
@@ -401,7 +401,7 @@ function msg(){
   return t;
 }
 function upd(){document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(msg())}
-document.getElementById("shop").innerHTML=SHOP.map(([h,p,l],i)=>`<div><h3>${h}</h3><p class="sp">${p}</p>${l.map(([t,n,u],j)=>{if(t.startsWith("## "))return `<h4>${t.slice(3)}</h4>`;const k="s"+i+"-"+j;return `<div class="it"><label><input type="checkbox" id="${k}"${store.get(k)==="1"?" checked":""}><span><b>${t}</b>${n?`<small>${n}</small>`:""}</span></label>${u?`<a class="az" href="${u}" target="_blank" rel="noopener">Amazon</a>`:""}</div>`}).join("")}</div>`).join("");
+document.getElementById("shop").innerHTML=SHOP.map(([h,p,l],i)=>`<div><h3>${h}</h3><p class="sp">${p}</p>${l.map(([t,n,u],j)=>{if(t.startsWith("## "))return `<h4>${t.slice(3)}</h4>`;const k="s"+i+"-"+j;const on=store.get(k)==="1"||(i===0&&store.get(k)===null);return `<div class="it"><label><input type="checkbox" id="${k}"${on?" checked":""}><span><b>${t}</b>${n?`<small>${n}</small>`:""}</span></label>${u?`<a class="az" href="${u}" target="_blank" rel="noopener">Amazon</a>`:""}</div>`}).join("")}</div>`).join("");
 document.getElementById("shop").addEventListener("change",e=>{if(e.target.id)store.set(e.target.id,e.target.checked?"1":"0");upd()});
 upd();
 document.getElementById("cp").addEventListener("click",async()=>{const o=document.getElementById("cpok");try{await navigator.clipboard.writeText(msg());o.textContent="Copiada"}catch(e){o.textContent="No s'ha pogut copiar"}});
