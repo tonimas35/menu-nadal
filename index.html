@@ -99,6 +99,7 @@ nav a:hover{border-color:var(--wine2)}
 .shop label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .shop input{width:20px;height:20px;margin-top:2px;accent-color:var(--wine);flex:none}
 .shop input:checked+span{text-decoration:line-through;color:var(--soft)}
+.it{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line)}.it label{flex:1;border:0}.az{flex:none;font-size:14px;font-weight:600;color:var(--pine);text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-height:40px;display:flex;align-items:center}
 .shop label b{font-weight:500}.shop small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:2px}
 .send{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:28px}
 .send a,.send button{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;font-weight:600;text-decoration:none;border:0}
@@ -326,17 +327,17 @@ const CAL=[
 ];
 
 const SHOP=[
-["1. Estris: mirar a casa i, si no, Amazon","Comproveu primer què teniu.",[
-["Bàscula de cuina de precisió (0,1 g)","Mireu si la mama en té una. Ha de pesar dècimes de gram, perquè l'agar i l'alginat van per grams i si te'n passes no funciona."],
-["Agar-agar en pols","Una gelatina vegetal feta d'algues. Serveix per a les perles de tomàquet, la gelea de brandi i el vernís vermell de «La poma». També el venen als herbolaris."],
-["Lecitina de soja en pols","Per fer l'aire de menta, l'escuma que va sobre la crema de carbassó. Herbolari o Amazon."],
-["Kit d'esferificació inversa (alginat + gluconolactat de calci)","Per a les esferes de mango. A Amazon: «kit esferificación inversa»."],
-["Xeringues de cuina o comptagotes","Per deixar caure les gotes que es converteixen en perles. Una xeringa de farmàcia sense agulla també serveix."],
-["Biberons de salsa","Ampolletes de plàstic tou amb punta fina, com les de quètxup dels bars. Serveixen per posar punts nets de maionesa a la cullereta. Si no en teniu, una bossa de plàstic amb la punta tallada."],
-["30 pals de piruleta","Per a les piruletes de formatge."],
-["Cullera de mesura rodona","Perquè totes les esferes de mango surtin de la mateixa mida."],
-["Mànega pastissera amb broquet d'estrella","Mireu a casa. Per al parmentier del pop."],
-["Termòmetre de cuina","Mireu a casa. Ajuda amb l'oli de fregir, les perles i el vernís de «La poma»."]
+["1. Estris: Amazon","Cada enllaç obre la cerca a Amazon. Si ja en teniu algun a casa, marqueu-lo.",[
+["Bàscula de cuina de precisió (0,1 g)","Mireu si la mama en té una. Ha de pesar dècimes de gram, perquè l'agar i l'alginat van per grams i si te'n passes no funciona.","https://www.amazon.es/s?k=bascula+cocina+precision+0%2C01g"],
+["Agar-agar en pols","Una gelatina vegetal feta d'algues. Serveix per a les perles de tomàquet, la gelea de brandi i el vernís vermell de «La poma». També el venen als herbolaris.","https://www.amazon.es/s?k=agar+agar+polvo"],
+["Lecitina de soja en pols","Per fer l'aire de menta, l'escuma que va sobre la crema de carbassó. Herbolari o Amazon.","https://www.amazon.es/s?k=lecitina+de+soja+en+polvo+cocina"],
+["Kit d'esferificació inversa (alginat + gluconolactat de calci)","Per a les esferes de mango. A Amazon: «kit esferificación inversa».","https://www.amazon.es/s?k=kit+esferificacion+inversa+alginato+gluconolactato"],
+["Xeringues de cuina o comptagotes","Per deixar caure les gotes que es converteixen en perles. Una xeringa de farmàcia sense agulla també serveix.","https://www.amazon.es/s?k=jeringa+cocina+sin+aguja"],
+["Biberons de salsa","Ampolletes de plàstic tou amb punta fina, com les de quètxup dels bars. Serveixen per posar punts nets de maionesa a la cullereta. Si no en teniu, una bossa de plàstic amb la punta tallada.","https://www.amazon.es/s?k=biberon+salsa+cocina+boquilla+fina"],
+["30 pals de piruleta","Per a les piruletes de formatge.","https://www.amazon.es/s?k=palos+piruleta+cake+pops"],
+["Cullera de mesura rodona","Perquè totes les esferes de mango surtin de la mateixa mida.","https://www.amazon.es/s?k=cuchara+medidora+redonda+esferificacion"],
+["Mànega pastissera amb broquet d'estrella","Mireu a casa. Per al parmentier del pop.","https://www.amazon.es/s?k=manga+pastelera+boquilla+estrella"],
+["Termòmetre de cuina","Mireu a casa. Ajuda amb l'oli de fregir, les perles i el vernís de «La poma».","https://www.amazon.es/s?k=termometro+cocina+digital+pincho"]
 ]],
 ["2. Ho compro jo a Barcelona","Coses que costa trobar: supermercat asiàtic o botiga d'estris de pastisseria.",[
 ["30 mini baos congelats","Supermercat asiàtic, a la secció de congelats."],
@@ -399,7 +400,7 @@ function msg(){
   return t;
 }
 function upd(){document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(msg())}
-document.getElementById("shop").innerHTML=SHOP.map(([h,p,l],i)=>`<div><h3>${h}</h3><p class="sp">${p}</p>${l.map(([t,n],j)=>{if(t.startsWith("## "))return `<h4>${t.slice(3)}</h4>`;const k="s"+i+"-"+j;return `<label><input type="checkbox" id="${k}"${store.get(k)==="1"?" checked":""}><span><b>${t}</b>${n?`<small>${n}</small>`:""}</span></label>`}).join("")}</div>`).join("");
+document.getElementById("shop").innerHTML=SHOP.map(([h,p,l],i)=>`<div><h3>${h}</h3><p class="sp">${p}</p>${l.map(([t,n,u],j)=>{if(t.startsWith("## "))return `<h4>${t.slice(3)}</h4>`;const k="s"+i+"-"+j;return `<div class="it"><label><input type="checkbox" id="${k}"${store.get(k)==="1"?" checked":""}><span><b>${t}</b>${n?`<small>${n}</small>`:""}</span></label>${u?`<a class="az" href="${u}" target="_blank" rel="noopener">Busca a Amazon</a>`:""}</div>`}).join("")}</div>`).join("");
 document.getElementById("shop").addEventListener("change",e=>{if(e.target.id)store.set(e.target.id,e.target.checked?"1":"0");upd()});
 upd();
 document.getElementById("cp").addEventListener("click",async()=>{const o=document.getElementById("cpok");try{await navigator.clipboard.writeText(msg());o.textContent="Copiada"}catch(e){o.textContent="No s'ha pogut copiar"}});
