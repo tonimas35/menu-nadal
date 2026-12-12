@@ -33,6 +33,8 @@ nav a{flex:none;padding:14px 12px;color:var(--ink);text-decoration:none;font-wei
 nav a:hover{border-color:var(--wine2)}
 .days{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
 .days div{border-left:2px solid #f3dde0;padding-left:12px}
+.hero{margin:26px 0 0;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#3a1016}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
 .days b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600}
 </style>
 <header class="band">
@@ -44,6 +46,7 @@ nav a:hover{border-color:var(--wine2)}
       <div><b>Dia 25</b>15 comensals</div>
       <div><b>19 plats</b>la mare fa els principals, tu la part creativa</div>
     </div>
+    <figure class="hero"><img src="img/taula.jpg" alt="Taula de Nadal vista des de dalt amb el pica-pica al centre i la primera onada d'entrants a cada plat"></figure>
   </div>
 </header>
 <nav aria-label="Seccions"><div class="wrap">
@@ -108,12 +111,13 @@ nav a:hover{border-color:var(--wine2)}
 #servei h2{color:#fff}
 #servei .lead{color:#f3dde0}
 .flow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;counter-reset:s;padding:0;margin:0;list-style:none}
-.flow li{counter-increment:s;background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
-.flow li::before{content:counter(s);display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1}
+.flow li{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.flow li b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;line-height:1.1;margin-bottom:4px}
+.flow li span{display:block;font-size:14px;color:#f3dde0;margin-top:6px}
 </style>
 <section id="servei" class="band"><div class="wrap">
   <h2>Ordre de servei</h2>
-  <p class="lead">El pica-pica ja és a taula quan arriben. Després, els entrants surten en ronda, d'un en un, de fred a calent.</p>
+  <p class="lead">A taula només hi ha el pica-pica. Els entrants surten en tres onades, perquè tothom els mengi alhora i a la temperatura bona.</p>
   <ol class="flow" id="flow"></ol>
 </div></section>
 </main>
@@ -322,15 +326,16 @@ const CAL=[
 const SHOP=[
 ["Texturitzants i estris",["Bàscula de precisió de 0,1 g","Agar-agar (10 g o més)","Lecitina de soja","Alginat i gluconolactat de calci (kit d'esferificació)","Xeringues de cuina o comptagotes","2 biberons de salsa","30 pals de piruleta","Colorant vermell en gel (opcional)","Sifó de 0,5 l i càrregues de N2O (opcional)","Mànega pastissera amb broquet d'estrella","Termòmetre de cuina"]],
 ["Ingredients nous",["1,2 kg de carrilleres de porc ibèric","30 mini baos congelats","1 ceba vermella i vinagre de poma","500 g de salmó (congelat o per congelar)","2 alvocats","25 cucurutxos salats","Ceba tendra, soja, oli de sèsam i sèsam torrat","Pa de vidre (2 barres per dia)","Tomàquets de penjar i suc de tomàquet","1 l d'oli de gira-sol","Aigua mineral baixa en calci","Suc de poma natural","Canela en branca","Pebre vermell de la Vera","Maionesa i flor de sal","2 pinyes","1,3 kg de galets grossos"]],
+["Taula i decoració",["Estovalles de lli blanc trencat (o les vostres)","15 tovallons de tela vermell vi","Branques de pi o avet (floristeria o mercat)","15–20 espelmes baixes en gotets de vidre","3 pissarres o safates fosques per al pernil i les croquetes","3 taules de fusta per als formatges","3 gots alts per aguantar els cucurutxos","Gotets de vidre petits i culleretes (ja els teniu)"]],
 ["Comproveu si ja ho teniu",["Bacallà esqueixat","Pop cuit","Carbassó","Avellanes","Pomes","Mango","Llimes","Panses i pinyons","Nata","Galeres o peix de roca","Pasta de full","Moscatell i cava"]]
 ];
 
-const FLOW=["Pica-pica a taula","Piruleta de formatge","Esqueixada amb perles","Gamba amb esferes de mango","La poma","Carbassó i menta","Pop amb espuma de patata","Mini bao de carrillera","Plats","Postres"];
+const FLOW=[["A l'arribar","Pernil, formatges, croquetes i cucurutxos de salmó","A taula, repetit en 2 o 3 punts al llarg de la taula"],["1. Freds","Piruleta, esqueixada i gamba amb mango","A cada plat o en safates que van passant"],["2. El moment wow","La poma","Una a cada plat. No digueu què és fins que la mosseguin"],["3. Calents","Carbassó i menta, pop i bao de carrillera","Just abans dels plats"],["Plats","Sopa, crema de marisc i el principal de cada dia",""],["Postres","Sorbet amb cava (24) · pinya i torrons (25)",""]];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 const num=id=>D.findIndex(x=>x.id===id)+1;
-const FOTOS="pernil formatges croquetes salmo piruleta esqueixada gamba poma carbasso pop bao sopa marisc magret pastafull".split(" ");
+const FOTOS="pernil formatges croquetes salmo piruleta esqueixada gamba poma carbasso pop bao sopa marisc magret pastafull canelons sorbet pinya torrons".split(" ");
 const ph=(x,big)=>{const f=store.get("foto-"+x.id)||(FOTOS.includes(x.id)?"img/"+x.id+".jpg":null);return `<div class="ph"${big?' id="bigph" title="Toca per afegir la foto"':''}>${f?`<img src="${f}" alt="${esc(x.t)}">`:num(x.id)}</div>`};
 const card=x=>`<button class="card" type="button" data-id="${x.id}">${ph(x)}<div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="tags"><span class="tag who">${esc(x.who)}</span>${x.g==="plats"||x.g==="postres"?`<span class="tag">Dia ${esc(x.day)}</span>`:""}<span class="tag">${esc(x.diff)}</span></div></div></button>`;
 
@@ -349,7 +354,7 @@ drawMenu();
 document.getElementById("cal").innerHTML=CAL.map(([d,l])=>`<div class="day"><h3>${d}</h3><ul>${l.map(([w,t])=>`<li><span>${w}</span>${t}</li>`).join("")}</ul></div>`).join("");
 document.getElementById("shop").innerHTML=SHOP.map(([h,l],i)=>`<div><h3>${h}</h3>${l.map((t,j)=>{const k="c"+i+"-"+j;return `<label><input type="checkbox" id="${k}"${store.get(k)==="1"?" checked":""}><span>${t}</span></label>`}).join("")}</div>`).join("");
 document.getElementById("shop").addEventListener("change",e=>{if(e.target.id)store.set(e.target.id,e.target.checked?"1":"0")});
-document.getElementById("flow").innerHTML=FLOW.map(t=>`<li>${t}</li>`).join("");
+document.getElementById("flow").innerHTML=FLOW.map(([a,b,c])=>`<li><b>${a}</b>${b}${c?`<span>${c}</span>`:""}</li>`).join("");
 
 const dlg=document.getElementById("dlg"),body=document.getElementById("body");
 let cur=-1;
