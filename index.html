@@ -70,7 +70,7 @@ nav a:hover{border-color:var(--wine2)}
 </style>
 <main>
 <section id="carta" class="band"><div class="wrap" id="menu"></div>
-<p class="wrap note">Els quadres foscos són per a les fotos. Si en toques un dins la recepta, pots afegir-hi la imatge de ChatGPT. Les fotos que afegeixis així només es veuen en aquest dispositiu.</p>
+<p class="wrap note">Les fotos són orientatives, fetes amb IA.</p>
 </section>
 
 <style>
@@ -330,7 +330,8 @@ const FLOW=["Pica-pica a taula","Piruleta de formatge","Esqueixada amb perles","
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
 const num=id=>D.findIndex(x=>x.id===id)+1;
-const ph=(x,big)=>{const f=store.get("foto-"+x.id);return `<div class="ph"${big?' id="bigph" title="Toca per afegir la foto"':''}>${f?`<img src="${f}" alt="${esc(x.t)}">`:num(x.id)}</div>`};
+const FOTOS="pernil formatges croquetes salmo piruleta esqueixada gamba poma carbasso pop bao sopa marisc magret pastafull".split(" ");
+const ph=(x,big)=>{const f=store.get("foto-"+x.id)||(FOTOS.includes(x.id)?"img/"+x.id+".jpg":null);return `<div class="ph"${big?' id="bigph" title="Toca per afegir la foto"':''}>${f?`<img src="${f}" alt="${esc(x.t)}">`:num(x.id)}</div>`};
 const card=x=>`<button class="card" type="button" data-id="${x.id}">${ph(x)}<div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="tags"><span class="tag who">${esc(x.who)}</span>${x.g==="plats"||x.g==="postres"?`<span class="tag">Dia ${esc(x.day)}</span>`:""}<span class="tag">${esc(x.diff)}</span></div></div></button>`;
 
 function drawMenu(){
