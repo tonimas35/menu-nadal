@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panell de control · Nadal 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--vi:#6d1020;--pi:#23493a;--or:#b8892b;--bg:#f7f3ec;--card:#fffdf9;--tx:#2a2420;--mu:#7a6f66;--ln:#e6ddd0;--ok:#2f7a4f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;line-height:1.45}
+header{background:var(--vi);color:#fff;padding:18px 16px 16px}
+header .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;max-width:900px;margin:0 auto}
+h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:30px;margin:0;line-height:1}
+#clock{font-variant-numeric:tabular-nums;font-size:14px;opacity:.85;white-space:nowrap}
+.cd{display:flex;gap:8px;max-width:900px;margin:14px auto 0}
+.cd div{flex:1;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px}
+.cd b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px;opacity:.85}
+main{max-width:900px;margin:0 auto;padding:14px 12px 80px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{font-family:"Cormorant Garamond",serif;font-size:24px;margin:0 0 8px;color:var(--vi)}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);margin:0 0 8px}
+.now{border:2px solid var(--pi)}
+.now h2{color:var(--pi)}
+.bar{height:10px;background:#ece4d8;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pi);width:0;transition:width .3s}
+.big{display:flex;align-items:center;gap:12px}
+.big .pct{font-size:28px;font-weight:700;color:var(--pi);min-width:64px;font-variant-numeric:tabular-nums}
+.big .bar{flex:1;height:14px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.filters button,.btn{border:1px solid var(--ln);background:#fff;border-radius:20px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer;color:var(--tx)}
+.filters button.on{background:var(--pi);color:#fff;border-color:var(--pi)}
+.btn{background:var(--pi);color:#fff;border-color:var(--pi);font-weight:600}
+.btn.alt{background:#fff;color:var(--pi)}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.dish{border:1px solid var(--ln);border-radius:10px;padding:9px 10px;background:#fff;text-decoration:none;color:inherit;display:block}
+.dish b{font-size:14px;display:block;margin-bottom:5px}
+.dish .bar{height:6px}
+.dish small{color:var(--mu);font-size:12px}
+.dish.done{border-color:var(--ok);background:#f1f8f3}
+.block{margin-bottom:14px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.bh h2{margin:0}
+.bh .meta{font-size:13px;color:var(--mu);white-space:nowrap}
+.block .bar{margin:8px 0 6px;height:6px}
+.block.cur{border:2px solid var(--or)}
+.block.cur .tag{display:inline-block}
+.tag{display:none;background:var(--or);color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:middle;font-family:Inter}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px solid #f0e9df}
+li:first-child{border-top:0}
+li input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--pi)}
+li label{flex:1;cursor:pointer}
+li .who{font-size:11px;font-weight:700;border-radius:8px;padding:2px 7px;margin-right:6px;background:#eee;color:#555;white-space:nowrap}
+.who.Toni{background:#e7efe9;color:var(--pi)}
+.who.Lourdes{background:#f5e6e8;color:var(--vi)}
+.who.Tots,.who.Papa{background:#f3ead8;color:#7a5a17}
+li .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--vi);margin-right:6px}
+li small{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+li a{color:var(--pi);font-size:13px}
+li.chk label{color:#9b928a;text-decoration:line-through}
+li.chk small{display:none}
+li.late label{color:var(--vi)}
+.collapsed ul{display:none}
+.nowlist li{padding:7px 2px}
+.empty{color:var(--mu);font-size:14px}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+footer{text-align:center;font-size:13px;color:var(--mu);margin-top:10px}
+footer a{color:var(--pi)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Panell de control</h1><div id="clock"></div></div>
+  <div class="cd">
+    <div><b id="cd24">–</b><span>Arriben el 24 (21:00)</span></div>
+    <div><b id="cd25">–</b><span>Dinar del 25 (14:00)</span></div>
+  </div>
+</header>
+<main>
+  <section class="card now" id="nowCard">
+    <h2>Ara toca</h2>
+    <div id="nowInfo" class="empty"></div>
+    <ul class="nowlist" id="nowList"></ul>
+  </section>
+
+  <section class="card">
+    <h3>Com anem</h3>
+    <div class="big"><div class="pct" id="pctAll">0%</div><div class="bar"><i id="barAll"></i></div></div>
+    <div class="filters" id="filters">
+      <button data-w="" class="on">Tots</button>
+      <button data-w="Toni">Toni</button>
+      <button data-w="Lourdes">Lourdes</button>
+      <button data-w="pend">Només pendents</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Plat per plat</h3>
+    <div class="dishes" id="dishes"></div>
+  </section>
+
+  <div id="blocks"></div>
+
+  <section class="card">
+    <h3>Compartir</h3>
+    <div class="empty">Les marques es guarden en aquest mòbil. Per passar-les a l'altre, envia l'estat per WhatsApp i obre l'enllaç allà.</div>
+    <div class="share">
+      <button class="btn" id="wa">Enviar l'estat per WhatsApp</button>
+      <button class="btn alt" id="copy">Copiar l'enllaç</button>
+      <button class="btn alt" id="reset">Esborrar marques</button>
+    </div>
+  </section>
+  <footer><a href="./">← Receptes i menú complet</a></footer>
+</main>
+<script>
+// Blocs de tasques. id estables (no canviar-los: es fan servir per guardar l'estat).
+// d = plat (per a «Plat per plat"), r = recepta a la web, t = hora (només a la nit del 24)
+const B=[
+{id:"pend",title:"Abans de començar",start:"2026-12-23T00:00",end:"2026-12-23T20:00",tasks:[
+ ["p1","Tots","Els baos del Kim Market, a casa","Si no, pla B: carrillera en cullereta sobre parmentier.","bao","bao"],
+ ["p2","Toni","Pa de vidre recollit","Les barres del 25, al congelador.","pernil","pernil"],
+ ["p3","Tots","Gots i culleretes de degustació","Uns 90 gots (esqueixada, crema i pop) i culleretes per a les croquetes."],
+ ["p4","Lourdes","Bacallà en remull","24 hores i 3 canvis d'aigua.","esqueixada","esqueixada"],
+ ["p5","Lourdes","El pop, a la nevera (si era congelat)","","pop","pop"],
+ ["p6","Lourdes","El fresc comprat","Tomàquets, alvocats, ceba tendra, llimes, carbassons, porros, pastanagues, patates, 3 pomes i 100 g de festucs."],
+ ["p7","Lourdes","Comptar els canelons i mirar l'etiqueta del foie","","canelons","canelons"],
+ ["p8","Lourdes","Ja fet: sopa, croquetes, salsa de fruits vermells i base del sorbet","","croquetes","croquetes"]
+]},
+{id:"d23",title:"Dimecres 23, tarda",start:"2026-12-23T16:00",end:"2026-12-23T23:59",tasks:[
+ ["a1","Toni","Cors de fruits vermells, al congelador","Necessiten 2 hores. Mentrestant, la barreja de formatges a la nevera.","piruleta","piruleta"],
+ ["a2","Lourdes","Barreja de formatges per a les piruletes, a la nevera","1,5–2 hores.","piruleta","piruleta"],
+ ["a3","Toni","Coure el pop","Va per a llarg: posa'l primer.","pop","pop"],
+ ["a4","Toni","Parmentier fet i a la nevera","","pop","pop"],
+ ["a5","Toni","Gelea de brandi al motlle","Ha de quallar a la nevera.","formatges","formatges"],
+ ["a6","Toni","Teules de formatge","Forn a 180 °C, 5–7 min. Tàper hermètic.","formatges","formatges"],
+ ["a7","Toni","Salsa de la carrillera","Desfilar les galtes i coure-les a la salsa.","bao","bao"],
+ ["a8","Lourdes","Ceba encurtida","","bao","bao"],
+ ["a9","Toni","Oli de gira-sol al congelador (1 hora)","Per a les perles.","esqueixada","esqueixada"],
+ ["a10","Toni","Perles de tomàquet fetes i a la nevera","Amb una mica de suc de tomàquet.","esqueixada","esqueixada"],
+ ["a11","Lourdes","Poma caramel·litzada a daus","Ferma, no massa cuita.","poma","poma"],
+ ["a12","Toni","Bombons de foie arrebossats de festuc","Festucs torrats i picats. A la nevera.","poma","poma"],
+ ["a13","Toni","Piruletes muntades","Arrebossar d'ametlla NOMÉS les del 24.","piruleta","piruleta"],
+ ["a14","Toni","Salmó del 24, a la nevera","Abans d'anar a dormir.","salmo","salmo"],
+ ["a15","Toni","Pols de ceps (opcional)","Pla B: 25 g de ceps secs triturats.","croquetes","croquetes"]
+]},
+{id:"m24",title:"Dijous 24, matí",start:"2026-12-24T08:00",end:"2026-12-24T19:29",tasks:[
+ ["b1","Lourdes","Crema de carbassó (per als dos dies)","Olla ràpida, oli i triturar a tota potència.","carbasso","carbasso"],
+ ["b2","Lourdes","Crema de marisc (per als dos dies)","","marisc","marisc"],
+ ["b3","Lourdes","Esqueixada feta","","esqueixada","esqueixada"],
+ ["b4","Lourdes","Patates panadera","Es reescalfen al final.","magret","magret"],
+ ["b5","Lourdes","Maionesa casolana","","croquetes","croquetes"],
+ ["b6","Lourdes","Maionesa de tòfona al biberó","","croquetes","croquetes"],
+ ["b7","Toni","Oli de pebre vermell per al pop","","pop","pop"],
+ ["b8","Toni","Salmó del 25, a la nevera","","salmo","salmo"],
+ ["b9","Lourdes","Magrets i brou de la sopa a punt","","magret","magret"],
+ ["b10","Tots","Taula parada","Gots, culleretes i safates a punt per a cada onada."]
+]},
+{id:"n24",title:"Dijous 24, nit (hora a hora)",start:"2026-12-24T19:30",end:"2026-12-25T00:30",tasks:[
+ ["c1","Toni","Fregir les croquetes i guardar-les al forn a 90 °C","Parmentier a la mànega, al bany maria.","croquetes","croquetes","19:30"],
+ ["c2","Toni","Muntar el pica-pica","Pernil tallat, formatges fora de la nevera, gelea i teules.","pernil","pernil","20:45"],
+ ["c3","Toni","Arriben: tàrtar, cucurutxos i croquetes a les culleretes","","salmo","salmo","21:00"],
+ ["c4","Toni","Onada 1: piruleta i esqueixada","Treure els bombons de foie de la nevera.","piruleta","piruleta","21:30"],
+ ["c5","Toni","Onada 2: bombons de foie sobre la poma","Brou de la sopa a escalfar i magrets fora de la nevera.","poma","poma","21:45"],
+ ["c6","Papa","Onada 3: pop, baos i crema de carbassó","Papa i Marc: pop a la planxa i baos. Crema al microones.","bao","bao","22:00"],
+ ["c7","Lourdes","Galets al brou i crema de marisc","Patates i opció vegetariana al forn a 180 °C.","sopa","sopa","22:15"],
+ ["c8","Lourdes","Sopa i crema a taula. Magrets a les paelles","","magret","magret","22:30"],
+ ["c9","Lourdes","Magrets al forn 4–6 min, reposar 8 i tallar","","magret","magret","22:45"],
+ ["c10","Lourdes","Magret a taula","","magret","magret","23:00"],
+ ["c11","Lourdes","Sorbet: triturar la base amb el cava","","sorbet","sorbet","23:30"]
+]},
+{id:"m25",title:"Divendres 25, matí",start:"2026-12-25T08:00",end:"2026-12-25T12:59",tasks:[
+ ["e1","Lourdes","Beixamel i cobrir uns 60 canelons","","canelons","canelons"],
+ ["e2","Lourdes","Maionesa casolana","","croquetes","croquetes"],
+ ["e3","Toni","Arrebossar les piruletes del 25","","piruleta","piruleta"],
+ ["e4","Toni","Tàrtar de salmó tallat (amanir al moment)","","salmo","salmo"],
+ ["e5","Toni","Pa de vidre del 25 fora del congelador","","pernil","pernil"],
+ ["e6","Toni","Carpaccio de pinya (si en feu)","","pinya","pinya"]
+]},
+{id:"u25",title:"Divendres 25, última hora",start:"2026-12-25T13:00",end:"2026-12-25T18:00",tasks:[
+ ["f1","Toni","Croquetes fregides i parmentier al bany maria","","croquetes","croquetes"],
+ ["f2","Toni","Pa de vidre 5 minuts al forn i pica-pica muntat","","pernil","pernil"],
+ ["f3","Papa","Baos i pop","Papa i Marc.","bao","bao"],
+ ["f4","Lourdes","Canelons a 190 °C, 25–30 min, i gratinar","En tandes de 2 safates.","canelons","canelons"],
+ ["f5","Lourdes","Escalfar la sopa i les cremes","","sopa","sopa"],
+ ["f6","Tots","Torrons i neules a taula","","torrons","torrons"]
+]}
+];
+const DISH={pernil:"Pernil",formatges:"Formatges i gelea",croquetes:"Croquetes",salmo:"Cucurutxos de salmó",piruleta:"Piruletes",esqueixada:"Esqueixada amb perles",poma:"Bombons de foie",carbasso:"Crema de carbassó",pop:"Pop amb parmentier",bao:"Mini bao",sopa:"Sopa",marisc:"Crema de marisc",magret:"Magret",canelons:"Canelons",sorbet:"Sorbet",pinya:"Pinya",torrons:"Torrons"};
+const ALL=B.flatMap(b=>b.tasks.map(t=>({b,id:t[0],who:t[1],txt:t[2],note:t[3]||"",d:t[4]||"",r:t[5]||"",t:t[6]||""})));
+const KEY="panell-nadal-2026";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+// estat que arriba per enllaç (?s=a1.a2.c3)
+const q=new URLSearchParams(location.search).get("s");
+if(q!==null){q.split(".").filter(Boolean).forEach(id=>S[id]=1);save();history.replaceState(null,"",location.pathname)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let F="";
+const $=id=>document.getElementById(id);
+const dt=s=>new Date(s);
+function whoOk(t){return !F||F==="pend"||t.who===F||t.who==="Tots"||(F==="Toni"&&t.who==="Papa")}
+function li(t,late){
+  const c=!!S[t.id];
+  const l=document.createElement("li");
+  if(c)l.className="chk";else if(late)l.className="late";
+  if(F==="pend"&&c)l.classList.add("hide");
+  if(!whoOk(t))l.classList.add("hide");
+  const wl=t.who==="Papa"?"Papa i Marc":t.who;
+  l.innerHTML=`<input type="checkbox" id="k_${t.id}" ${c?"checked":""}><label for="k_${t.id}">${t.t?`<span class="t">${t.t}</span>`:""}<span class="who ${t.who}">${wl}</span>${t.txt}${t.note?`<small>${t.note}${t.r?` · <a href="./#${t.r}">recepta</a>`:""}</small>`:(t.r?`<small><a href="./#${t.r}">recepta</a></small>`:"")}</label>`;
+  l.querySelector("input").onchange=e=>{if(e.target.checked)S[t.id]=1;else delete S[t.id];save();render()};
+  return l;
+}
+function taskTime(t){if(!t.t)return null;const [h,m]=t.t.split(":").map(Number);const d=new Date("2026-12-24T00:00");d.setHours(h,m);return d}
+function render(){
+  const now=new Date();
+  const vis=ALL.filter(whoOk);
+  const done=vis.filter(t=>S[t.id]).length;
+  const p=vis.length?Math.round(done/vis.length*100):0;
+  $("pctAll").textContent=p+"%";$("barAll").style.width=p+"%";
+  // Ara toca
+  const open=B.filter(b=>now>=dt(b.start)&&now<=dt(b.end));
+  const cur=open.find(b=>b.tasks.some(x=>!S[x[0]]))||open[open.length-1]||B.find(b=>now<dt(b.start));
+  const late=ALL.filter(t=>!S[t.id]&&now>dt(t.b.end)&&whoOk(t));
+  const nl=$("nowList");nl.innerHTML="";
+  let info="";
+  if(cur){
+    let pend=cur.tasks.map(x=>ALL.find(a=>a.id===x[0])).filter(t=>!S[t.id]&&whoOk(t));
+    if(cur.id==="n24"){const lim=new Date(now.getTime()+20*60000);const due=pend.filter(t=>taskTime(t)<=lim);pend=due.length?due:pend.slice(0,1)}
+    const shown=pend.slice(0,4);
+    info=now<dt(cur.start)?`Següent bloc: <b>${cur.title}</b>`:`<b>${cur.title}</b> · en queden ${pend.length}`;
+    shown.forEach(t=>nl.appendChild(li(t)));
+    if(!pend.length)info=`<b>${cur.title}</b>: tot fet! 🎉`;
+  }else info="Bon Nadal! Ja està tot. 🎄";
+  if(late.length)info+=`<br><span style="color:var(--vi)">⚠️ ${late.length} tasques endarrerides de blocs anteriors (en vermell a sota).</span>`;
+  $("nowInfo").innerHTML=info;
+  // plats
+  const dg=$("dishes");dg.innerHTML="";
+  Object.entries(DISH).forEach(([k,n])=>{
+    const ts=ALL.filter(t=>t.d===k);if(!ts.length)return;
+    const dn=ts.filter(t=>S[t.id]).length;const pp=Math.round(dn/ts.length*100);
+    const a=document.createElement("a");a.href="./#"+k;a.className="dish"+(dn===ts.length?" done":"");
+    a.innerHTML=`<b>${dn===ts.length?"✅ ":""}${n}</b><div class="bar"><i style="width:${pp}%"></i></div><small>${dn} de ${ts.length}</small>`;
+    dg.appendChild(a);
+  });
+  // blocs
+  const bl=$("blocks");bl.innerHTML="";
+  B.forEach(b=>{
+    const ts=ALL.filter(t=>t.b===b&&whoOk(t));if(!ts.length)return;
+    const dn=ts.filter(t=>S[t.id]).length;const pp=Math.round(dn/ts.length*100);
+    const isCur=cur===b&&now>=dt(b.start);
+    const past=now>dt(b.end);
+    const s=document.createElement("section");
+    s.className="card block"+(isCur?" cur":"")+(past&&dn===ts.length?" collapsed":"");
+    if(collapsed[b.id]!==undefined)s.classList.toggle("collapsed",collapsed[b.id]);
+    s.innerHTML=`<div class="bh"><h2>${b.title}<span class="tag">ARA</span></h2><span class="meta">${dn}/${ts.length} ${s.classList.contains("collapsed")?"▸":"▾"}</span></div><div class="bar"><i style="width:${pp}%"></i></div><ul></ul>`;
+    s.querySelector(".bh").onclick=()=>{collapsed[b.id]=!s.classList.contains("collapsed");render()};
+    const ul=s.querySelector("ul");
+    ts.forEach(t=>ul.appendChild(li(t,past)));
+    bl.appendChild(s);
+  });
+}
+const collapsed={};
+function cd(el,target){const ms=dt(target)-new Date();if(ms<=0){el.textContent="Ja és l'hora!";return}const h=Math.floor(ms/3600000),m=Math.floor(ms%3600000/60000);el.textContent=(h?h+" h ":"")+m+" min"}
+function tick(){const n=new Date();$("clock").textContent=n.toLocaleString("ca-ES",{weekday:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});cd($("cd24"),"2026-12-24T21:00");cd($("cd25"),"2026-12-25T14:00")}
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("on"));b.classList.add("on");F=b.dataset.w;render()});
+function link(){const ids=ALL.filter(t=>S[t.id]).map(t=>t.id).join(".");return location.origin+location.pathname+"?s="+ids}
+$("wa").onclick=()=>{const d=ALL.filter(t=>S[t.id]).length;window.open("https://wa.me/?text="+encodeURIComponent(`Panell de Nadal: ${d} de ${ALL.length} tasques fetes. Obre l'enllaç per veure-ho al teu mòbil: ${link()}`),"_blank")};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(link());$("copy").textContent="Copiat ✓"}catch(e){prompt("Copia l'enllaç:",link())}setTimeout(()=>$("copy").textContent="Copiar l'enllaç",2000)};
+$("reset").onclick=()=>{if(confirm("Esborrar totes les marques d'aquest mòbil?")){S={};save();render()}};
+tick();render();setInterval(()=>{tick();render()},60000);
+</script>
+</body>
+</html>
