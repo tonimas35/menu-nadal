@@ -40,6 +40,9 @@ label.t{display:flex;gap:13px;align-items:flex-start;padding:12px 0;border-botto
 label.t input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--pi)}
 label.t small{display:block;color:var(--mu);font-size:14px;margin-top:1px}
 label.t.on .n{color:#8b8078;text-decoration:line-through}
+.must{display:block;color:var(--vi);font-size:14px}
+.why{color:var(--tx)!important}
+.what{margin:0 0 6px;font-size:17px}
 .rec{display:block;text-align:center;background:var(--pi);color:#fff;text-decoration:none;border-radius:12px;padding:14px;font-weight:600;margin-top:20px}
 .list{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:2px 16px}
 .list label.t:last-child{border-bottom:0}
@@ -77,28 +80,28 @@ const T=[
 ["p8b",0,"sopa","Lourdes","Sopa feta",""],
 ["p8c",0,"magret","Lourdes","Salsa de fruits vermells feta",""],
 ["p8d",0,"sorbet","Lourdes","Base del sorbet al congelador",""],
-["a1",0,"piruleta","Toni","Cors de fruits vermells al congelador","2 hores."],
-["a2",0,"piruleta","Lourdes","Barrejar els formatges i a la nevera","1,5–2 hores."],
 ["a3",0,"pop","Toni","Coure el pop","20 minuts per quilo i 10 de repòs."],
-["a9",0,"esqueixada","Toni","Oli de gira-sol al congelador","1 hora."],
-["a7",0,"bao","Toni","Fer la carrillera amb la salsa","Dos tàpers, un per dia."],
-["a8",0,"bao","Lourdes","Ceba encurtida",""],
-["a5",0,"formatges","Toni","Gelea de brandi",""],
-["a6",0,"formatges","Toni","Teules de formatge","180 °C, 5–7 minuts."],
-["a10",0,"esqueixada","Toni","Perles de tomàquet","Guardar-les amb suc de tomàquet."],
-["a11",0,"poma","Lourdes","Poma caramel·litzada a daus",""],
-["a12",0,"poma","Toni","Arrebossar els bombons amb festucs",""],
-["a13",0,"piruleta","Toni","Muntar les piruletes","Amb ametlla, només les del 24."],
 ["a15",0,"croquetes","Toni","Pols de ceps (opcional)",""],
+["a9",0,"esqueixada","Toni","Oli de gira-sol al congelador","1 hora."],
+["a1",0,"piruleta","Toni","Cors de fruits vermells al congelador","10 minuts de feina i 2 hores de congelador."],
+["a7",0,"bao","Toni","Fer la carrillera amb la salsa","Uns 45 minuts. Guarda-la en dos tàpers, un per dia."],
+["a10",0,"esqueixada","Toni","Perles de tomàquet","30–45 minuts. Guarda-les amb suc de tomàquet."],
 ["a14",0,"salmo","Toni","Salmó del 24, a la nevera","Abans d'anar a dormir."],
+["a2",1,"piruleta","Lourdes","Barrejar els formatges i a la nevera","Al matí. 1,5–2 hores de nevera."],
 ["b1",1,"carbasso","Lourdes","Fer la crema","Per als dos dies."],
 ["b2",1,"marisc","Lourdes","Fer la crema","Per als dos dies."],
+["a8",1,"bao","Lourdes","Ceba encurtida",""],
+["a5",1,"formatges","Toni","Gelea de brandi",""],
+["a6",1,"formatges","Toni","Teules de formatge","180 °C, 5–7 minuts. Abans o després de les patates."],
 ["b4",1,"magret","Lourdes","Patates panadera","Es reescalfen a la nit."],
+["a11",1,"poma","Lourdes","Poma caramel·litzada a daus",""],
+["a13",1,"piruleta","Toni","Muntar les piruletes","Amb ametlla, només les del 24."],
+["a12",1,"poma","Toni","Arrebossar els bombons amb festucs","Abans de les 17:00: tarden 2–3 hores a descongelar-se."],
 ["b5",1,"croquetes","Lourdes","Maionesa de tòfona","Casolana, a la nevera."],
 ["b7",1,"pop","Toni","Oli de pebre vermell",""],
-["a4",1,"pop","Toni","Parmentier","El mateix dia. A la mànega."],
 ["b11",1,"pastafull","Lourdes","Preparar-la","Per a 2 persones."],
 ["b10",1,"casa","Tots","Parar la taula",""],
+["a4",1,"pop","Toni","Parmentier","El mateix dia. A la mànega."],
 ["b3",1,"esqueixada","Lourdes","Barrejar l'esqueixada","A la tarda, quan el bacallà ja estigui dessalat. Tasta'l abans."],
 ["c1",2,"croquetes","Toni","Fregir les croquetes","I al forn a 90 °C.","19:30"],
 ["c1b",2,"pop","Toni","Parmentier al bany maria","","19:30"],
@@ -138,6 +141,9 @@ const T=[
 ["f4",3,"canelons","Lourdes","Al forn a 190 °C, 25–30 min, i gratinar","Tandes de 2 safates."],
 ["f6",3,"torrons","Tots","Torrons i neules a taula",""]
 ].map(a=>({id:a[0],m:a[1],d:a[2],who:a[3],n:a[4],s:a[5],h:a[6]}));
+const WHAT={"pernil": "Pa molt cruixent amb tomàquet i pernil. És a taula quan arriben.", "formatges": "Taula de formatges amb dues coses fetes per vosaltres: daus de gelea de brandi i teules, que són galetes de formatge fos.", "croquetes": "Les croquetes de la mare, servides en cullereta amb una mica de maionesa de tòfona.", "salmo": "Un cucurutxo petit salat, ple d'alvocat i salmó cru a daus amb soja i llima.", "piruleta": "Una boleta de formatge amb un pal, arrebossada d'ametlla. A dins amaga un cor de fruits vermells.", "esqueixada": "Amanida freda de bacallà en gotet. A sobre hi van boletes de tomàquet que semblen caviar.", "poma": "Boletes de foie arrebossades de festuc, sobre un dau de poma caramel·litzada. Substitueixen les pomes vermelles de la foto.", "carbasso": "Un gotet de crema de verdures calenta, amb la recepta de la mare.", "pop": "Rodanxes de pop a la planxa sobre parmentier, que és un puré de patata molt fi.", "bao": "Un panet xinès tou, farcit de galta desfilada amb salsa i ceba encurtida.", "sopa": "La sopa de la mare, amb galets.", "marisc": "La crema de la mare, en racions petites.", "magret": "Pit d'ànec amb la pell cruixent, salsa de fruits vermells i patates panadera.", "pastafull": "El plat principal per a les 2 persones que no mengen carn.", "canelons": "El plat principal del dia 25. Ja estan fets: només falta la beixamel i el forn.", "sorbet": "Granissat de llimona triturat amb cava, per acabar el sopar del 24.", "pinya": "Pinya tallada molt fina, per a les postres del 25.", "torrons": "Per acabar el dinar del 25.", "casa": "El que serveix per a tots els plats."};
+const WHY={"p4": "El bacallà salat no es pot menjar sense dessalar, i són 24 hores.", "p2": "El pa fresc no aguanta fins al 25; congelat, sí.", "p5": "Si es cou congelat, queda dur per fora i cru per dins.", "p7": "Per saber quanta beixamel cal: 2,5 litres de llet per a 60.", "p8c": "És la salsa que acompanya el magret.", "a3": "Demà només s'haurà de marcar a la planxa.", "a9": "Les gotes de tomàquet es tornen boletes quan cauen en oli molt fred.", "a1": "És la sorpresa de dins la piruleta. Congelat es pot embolicar amb el formatge sense que s'escampi.", "a7": "D'un dia per l'altre és més bona, i demà només caldrà escalfar-la.", "a10": "Són el «caviar» que va sobre l'esqueixada. És la feina més lenta: millor treure-se-la avui.", "a14": "Es descongela a poc a poc durant la nit. Si es fa demà, no hi arriba.", "a15": "Dona gust de bolet a les croquetes. Es pot saltar.", "a2": "Fred es pot fer en boles; tou s'enganxa a les mans.", "b1": "Així a la nit només s'ha d'escalfar.", "b2": "Així a la nit només s'ha d'escalfar.", "a8": "L'àcid del vinagre alleugereix la carn, que és grassa.", "a5": "Dolça i amb gust de brandi, va bé amb els formatges curats.", "a6": "Hi posen el cruixent.", "b4": "Només hi ha un forn, i a la nit el necessiten els magrets.", "a11": "La poma, dolça i àcida, compensa el greix del foie.", "a13": "S'han de refredar abans de servir-les.", "a12": "El festuc hi posa el cruixent i tapa el vernís que no va sortir bé.", "b5": "Porta ou cru: millor el mateix dia.", "b7": "És el vermell i el gust de «pop a la gallega».", "a4": "El puré de patata refredat i reescalfat perd textura.", "b3": "Va després de dessalar el bacallà.", "c1": "Així la cuina queda lliure quan arriben.", "c12": "Perquè es descongelin durant la nit.", "b8": "Perquè es descongeli durant la nit.", "e3": "L'ametlla posada el dia abans s'estova.", "e2": "Porta ou cru: millor fer-la de nou."};
+const MUST=["p4","a14"];
 const KEY="panell-nadal-2026",$=i=>document.getElementById(i);
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -147,7 +153,7 @@ let tab=1,open=null;
 const now=()=>{const n=new Date();const i=M.findIndex(m=>n<new Date(m.end));return i<0?3:i};
 const mname=(m,c)=>m===0&&c>0?M[0].p:M[m].n;
 const todo=(d,c)=>T.filter(t=>t.d===d&&t.m<=c&&!S[t.id]);
-const row=t=>`<label class="t${S[t.id]?" on":""}"><input type="checkbox" data-id="${t.id}"${S[t.id]?" checked":""}><span><span class="n">${t.h&&!t.dish?`<b>${t.h}</b> `:""}${t.n}</span><small>${[t.who,t.s].filter(Boolean).join(" · ")}</small></span></label>`;
+const row=t=>`<label class="t${S[t.id]?" on":""}"><input type="checkbox" data-id="${t.id}"${S[t.id]?" checked":""}><span><span class="n">${t.h&&!t.dish?`<b>${t.h}</b> `:""}${t.n}</span>${MUST.includes(t.id)&&!S[t.id]?'<b class="must">Avui sí o sí</b>':""}<small>${[t.who,t.s].filter(Boolean).join(" · ")}</small>${WHY[t.id]&&!S[t.id]?`<small class="why"><b>Per què:</b> ${WHY[t.id]}</small>`:""}</span></label>`;
 function card(d,c){
   const k=todo(d,c).length,later=T.some(t=>t.d===d&&t.m>c&&!S[t.id]);
   const st=k?(k===1?"Falta 1 cosa":`Falten ${k} coses`):(later?"Al dia":"Acabat");
@@ -171,7 +177,7 @@ function render(){
 }
 function sheet(c){
   $("dt").textContent=DISH[open];
-  let h="";
+  let h=`<p class="what">${WHAT[open]}</p>`;
   M.forEach(m=>{const ts=T.filter(t=>t.d===open&&t.m===m.id);if(!ts.length)return;
     const ok=ts.every(t=>S[t.id]);
     const lab=ok?"fet ✓":m.id<c?"ja hauria d'estar fet":m.id===c?"toca ara":"més endavant";
